@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIS Creations · OikosPOS</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,Arial,sans-serif}
+body{background:#0d0d0f;color:#f5efe0;min-height:100vh}
+.gold{color:#d4af37}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,#2a2210,#0d0d0f 65%)}
+.card{width:100%;max-width:380px;background:#16161a;border:1px solid #d4af3755;border-radius:20px;padding:32px 26px;text-align:center}
+.logo{width:92px;height:92px;margin:0 auto 14px;border:2px solid #d4af37;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d4af37}
+.logo b{font-size:30px;letter-spacing:3px}
+.logo span{font-size:9px;letter-spacing:3px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{color:#b8ad8f;font-size:13px;margin-bottom:22px}
+input{width:100%;padding:13px;margin-bottom:12px;border-radius:10px;border:1px solid #3a3a40;background:#0d0d0f;color:#fff;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(135deg,#b8912a,#e8c95c);color:#171205;font-weight:700;font-size:15px;cursor:pointer}
+#error{color:#ff8a8a;font-size:13px;min-height:18px;margin-bottom:8px}
+.foot{margin-top:18px;font-size:11px;color:#8a8064}
+#app{display:none}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#111114;border-right:1px solid #d4af3733;padding:20px 14px}
+aside .logo{width:70px;height:70px}
+aside .logo b{font-size:22px}
+nav button{background:none;color:#e8dfc4;text-align:left;margin-top:6px;font-weight:500}
+nav button.activo{background:#d4af3722;color:#d4af37}
+main{margin-left:220px;padding:24px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.pill{border:1px solid #d4af3755;border-radius:999px;padding:7px 14px;font-size:13px;color:#e8c95c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.mod{background:#16161a;border:1px solid #2c2c31;border-radius:16px;padding:22px}
+.mod h3{color:#d4af37;margin-bottom:6px}
+.mod p{color:#b8ad8f;font-size:13px}
+#salir{margin-top:26px;background:none;border:1px solid #3a3a40;color:#e8dfc4}
+@media(max-width:700px){aside{display:none}main{margin:0}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="card" id="formLogin">
+    <div class="logo"><b>LIS</b><span>CREATIONS</span></div>
+    <h1>Bienvenido a <span class="gold">OikosPOS</span></h1>
+    <p class="sub">Todo en regalos · Malpaisillo, León</p>
+    <input type="email" id="correo" placeholder="Correo" required>
+    <input type="password" id="clave" placeholder="Contraseña" required>
+    <p id="error"></p>
+    <button>Ingresar</button>
+    <p class="foot">Powered by OikosPOS by KoinéOS</p>
+  </form>
+</section>
+
+<section id="app">
+  <aside>
+    <div class="logo"><b>LIS</b><span>CREATIONS</span></div>
+    <nav>
+      <button class="activo">Facturación</button>
+      <button>Inventario</button>
+      <button>Clientes</button>
+      <button>Caja</button>
+      <button>Reportes</button>
+      <button>Configuración</button>
+    </nav>
+    <button id="salir">Cerrar sesión</button>
+  </aside>
+  <main>
+    <div class="top">
+      <h2>Facturación</h2>
+      <span class="pill">Caja cerrada · Tasa C$36.58</span>
+    </div>
+    <p class="sub" id="usuario"></p>
+    <div class="grid">
+      <div class="mod"><h3>Nueva venta</h3><p>Buscar productos y cobrar en C$, US$, LAFISE o billetera.</p></div>
+      <div class="mod"><h3>Inventario</h3><p>Productos con foto, precio y existencias. Alimenta el catálogo.</p></div>
+      <div class="mod"><h3>Caja</h3><p>Apertura, cierre y arqueo por turno.</p></div>
+      <div class="mod"><h3>Reportes</h3><p>Ventas del día, semana y mes.</p></div>
+    </div>
+    <button id="salir2" style="margin-top:22px;max-width:220px">Cerrar sesión</button>
+  </main>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyD2NhD2bUGlZoTSRhwlFymW8f7WNC-RpPY",
+  authDomain:"oikospos-lis.firebaseapp.com",
+  databaseURL:"https://oikospos-lis-default-rtdb.firebaseio.com",
+  projectId:"oikospos-lis",
+  storageBucket:"oikospos-lis.firebasestorage.app",
+  messagingSenderId:"685704202441",
+  appId:"1:685704202441:web:56041af502b82b560ca518"
+});
+const auth=firebase.auth();
+document.getElementById('formLogin').addEventListener('submit',e=>{
+  e.preventDefault();
+  auth.signInWithEmailAndPassword(correo.value,clave.value)
+    .catch(()=>error.textContent='Correo o contraseña incorrectos');
+});
+auth.onAuthStateChanged(u=>{
+  login.style.display=u?'none':'flex';
+  app.style.display=u?'block':'none';
+  if(u)usuario.textContent='Sesión: '+u.email;
+});
+salir.onclick=salir2.onclick=()=>auth.signOut();
+</script>
+</body>
+</html>
