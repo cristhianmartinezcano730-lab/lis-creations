@@ -162,7 +162,7 @@ label.chk input{width:auto;margin-right:7px}
             <label>TOTAL A PAGAR</label>
             <div class="monto" id="total">C$ 0</div>
             <div class="usd" id="totalUsd">≈ US$ 0.00</div>
-            <span class="tasa">◎ Tasa de cambio C$ 36.58 por dólar</span>
+            <span class="tasa">◎ Tasa de cambio C$ <input id="tasaInput" type="number" step="0.01" min="1" value="36.58" style="width:72px;padding:2px 6px;text-align:center;display:inline-block"> por dólar ✏️</span>
           </div>
           <div class="monedas">
             <button id="monC" class="activo" onclick="moneda('C')">C$ Córdobas ✓</button>
@@ -197,10 +197,10 @@ label.chk input{width:auto;margin-right:7px}
         </div>
         <div>
           <div class="metodos">
-            <button data-m="Efectivo" class="activo">💵<br>Efectivo</button>
-            <button data-m="Tarjeta">▭<br>Tarjeta</button>
-            <button data-m="LAFISE">🏛<br>LAFISE</button>
-            <button data-m="Banpro">🏛<br>Banpro</button>
+            <button data-v="inventario">🎁 Productos</button>
+            <button data-v="clientes">👤 Clientes</button>
+            <button data-v="pagos">💳 Pagos</button>
+            <button data-v="inventario">📦 Inventario</button>
           </div>
           <button class="btnOro" id="cobrar">🧾 Cobrar e imprimir recibo</button>
           <button id="cancelarVenta">✕ Cancelar venta</button>
@@ -245,11 +245,13 @@ label.chk input{width:auto;margin-right:7px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 firebase.initializeApp({apiKey:"AIzaSyD2NhD2bUGlZoTSRhwlFymW8f7WNC-RpPY",authDomain:"oikospos-lis.firebaseapp.com",databaseURL:"https://oikospos-lis-default-rtdb.firebaseio.com",projectId:"oikospos-lis",storageBucket:"oikospos-lis.firebasestorage.app",messagingSenderId:"685704202441",appId:"1:685704202441:web:56041af502b82b560ca518"});
-const auth=firebase.auth(),db=firebase.database(),TASA=36.58;
+const auth=firebase.auth(),db=firebase.database();
+let TASA=36.58;
 let productos={},editando=null,fotoData="",carrito={},mon='C',metodo='Efectivo';
 const fmt=n=>n.toLocaleString('es-NI',{maximumFractionDigits:2});
 const C$=n=>'C$ '+fmt(n), U$=n=>'US$ '+fmt(n);
-
+db.ref('config/tasa').on('value',s=>{if(s.val()){TASA=+s.val();tasaInput.value=TASA;pintarCarrito();}});
+tasaInput.onchange=()=>{const v=+tasaInput.value;if(v>0)db.ref('config/tasa').set(v);};
 formLogin.onsubmit=e=>{e.preventDefault();auth.signInWithEmailAndPassword(correo.value,clave.value).catch(()=>error.textContent='Correo o contraseña incorrectos');};
 auth.onAuthStateChanged(u=>{login.style.display=u?'none':'flex';app.style.display=u?'block':'none';
  if(u)db.ref('productos').on('value',s=>{productos=s.val()||{};pintar();buscarProductos();pintarCarrito();});});
