@@ -171,13 +171,13 @@ label.chk input{width:auto;margin-right:7px}
           <div class="pagaLabel">PAGA CON</div>
           <input id="paga" type="number" min="0" placeholder="C$ 0">
           <div id="equivale">= C$ 0</div>
-          <div class="billetes">
+          <div class="billetes" id="billetesC">
             <button onclick="billete('C',100)">C$ 100</button>
             <button onclick="billete('C',200)">C$ 200</button>
             <button onclick="billete('C',500)">C$ 500</button>
             <button onclick="billete('C',1000)">C$ 1000</button>
           </div>
-          <div class="billetes">
+          <div class="billetes" id="billetesU" style="display:none">
             <button onclick="billete('U',5)">US$ 5</button>
             <button onclick="billete('U',10)">US$ 10</button>
             <button onclick="billete('U',20)">US$ 20</button>
