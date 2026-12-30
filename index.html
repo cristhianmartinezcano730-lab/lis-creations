@@ -304,7 +304,9 @@ window.cambiar=(id,d)=>{carrito[id]=(carrito[id]||0)+d;
 window.quitar=id=>{delete carrito[id];pintarCarrito();};
 window.moneda=m=>{mon=m;monC.classList.toggle('activo',m==='C');monU.classList.toggle('activo',m==='U');
  monC.textContent='C$ Córdobas'+(m==='C'?' ✓':'');monU.textContent='US$ Dólares'+(m==='U'?' ✓':'');
- paga.placeholder=(m==='U'?'US$ 0':'C$ 0');pintarCarrito();};
+billetesC.style.display=m==='C'?'flex':'none';
+billetesU.style.display=m==='U'?'flex':'none'; 
+paga.placeholder=(m==='U'?'US$ 0':'C$ 0');pintarCarrito();};
 window.billete=(m,v)=>{moneda(m);paga.value=v;pintarCarrito();};
 document.querySelectorAll('.metodos button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.metodos button').forEach(x=>x.classList.remove('activo'));
