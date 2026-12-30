@@ -100,15 +100,24 @@ label.chk input{width:auto;margin-right:7px}
 @media(max-width:1050px){.pos,.abajo{grid-template-columns:1fr}}
 @media(max-width:800px){aside{display:none}main{margin:0;padding:14px}header input{display:none}.totalBox .monto{font-size:40px}.vueltoBox .monto{font-size:46px}}
 @media print{body *{display:none}#ticket{display:block}}
+.logoLogin{width:215px;height:215px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 0 45px rgba(212,175,55,.35)}
+.tienda{text-align:center;color:#d4af37;letter-spacing:5px;font-size:15px;font-weight:700;margin:0}
+.ubicacion{text-align:center;color:#bbb;font-size:14px;margin:8px 0 22px}
+#login h1{text-align:center;font-size:30px;margin:0 0 18px}
+#login .foot{text-align:center;color:#999;margin-top:22px}
+#login .card{background:transparent;border:0;box-shadow:none;max-width:430px;margin:0 auto;padding:24px 18px}
+#login input{width:100%;box-sizing:border-box;background:#171717;border:1px solid #444;border-radius:12px;color:#fff;padding:15px 16px;margin:0 0 14px;font-size:16px}
+#login .btnOro{width:100%;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <section id="login">
   <form class="card" id="formLogin">
-    <img class="logoImg" src="logo.jpeg" alt="LIS Creations">
-    <h1>Bienvenido a <span class="gold">OikosPOS</span></h1>
-    <p class="sub">Todo en regalos · Malpaisillo, León</p>
-    <input type="email" id="correo" placeholder="Correo" required>
+    <img class="logoLogin" src="logo.jpeg" alt="LIS Creations">
+<p class="tienda">TIENDA DE REGALOS</p>
+<p class="ubicacion">📍 Malpaisillo, León Nicaragua</p>
+<h1>Bienvenido(a)</h1>
+    <input type="email" id="correo" placeholder="Correo electrónico" required>
     <input type="password" id="clave" placeholder="Contraseña" required>
     <p id="error"></p><button class="btnOro">Ingresar</button>
     <p class="foot">Powered by OikosPOS by KoinéOS</p>
@@ -118,7 +127,7 @@ label.chk input{width:auto;margin-right:7px}
 <section id="app">
   <header>
     <img class="logoImg" src="logo.jpeg" alt="LIS Creations">
-    <div><h1>LIS_Creations</h1><small>Todo en regalos</small></div>
+    <div><h1>LIS_Creations</h1><small>Tienda de regalos</small></div>
     <div class="der">
       <input placeholder="🔍 Buscar pedido, cliente...">
       <span>🔔</span>
@@ -349,7 +358,7 @@ cobrar.onclick=async()=>{
  for(const id of ids)await db.ref('productos/'+id+'/stock').set(productos[id].stock-carrito[id]);
  ticket.textContent=
 `        LIS CREATIONS
-     Todo en regalos
+     Tienda de regalos
    Malpaisillo, León
 
 ${venta.items.map(i=>`${i.cantidad} x ${i.nombre}\n    ${C$(i.precio*i.cantidad)}`).join('\n')}
