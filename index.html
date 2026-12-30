@@ -8,95 +8,95 @@
 *{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif}
 body{background:#0a0906;color:#f5efe0;min-height:100vh}
 button{cursor:pointer;font-family:inherit}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #d4af3755;background:#12100b;color:#fff;font-size:15px;font-family:inherit}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid #d4af3755;background:#12100b;color:#fff;font-size:14px;font-family:inherit}
 .gold{color:#e8c95c}
-/* LOGIN */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,#2a2210,#0a0906 65%)}
 .card{width:100%;max-width:380px;background:#14120d;border:1px solid #d4af3766;border-radius:20px;padding:32px 26px;text-align:center}
 .logo{width:92px;height:92px;margin:0 auto 14px;border:2px solid #d4af37;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e8c95c}
 .logo b{font-size:30px;letter-spacing:3px}.logo span{font-size:8px;letter-spacing:2px}
-.sub{color:#b8ad8f;font-size:13px;margin-bottom:16px}
+.sub{color:#b8ad8f;font-size:13px;margin-bottom:14px}
 #login input{margin-bottom:11px}
-.btnOro{padding:14px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#b8912a,#f0d06a);color:#171205;font-weight:700;font-size:16px;width:100%}
+.btnOro{padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#b8912a,#f0d06a);color:#171205;font-weight:700;font-size:15px;width:100%}
 #error{color:#ff8a8a;font-size:13px;min-height:18px;margin-bottom:8px}
 .foot{margin-top:16px;font-size:11px;color:#8a8064}
 #app{display:none}
-/* HEADER + SIDEBAR */
-header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid #d4af3733;background:#0d0b07}
-header .logo{width:54px;height:54px;margin:0}header .logo b{font-size:17px}
-header h1{font-size:22px;font-weight:500}header small{color:#cbbd8d;font-style:italic}
+header{display:flex;align-items:center;gap:12px;padding:6px 18px;border-bottom:1px solid #d4af3733;background:#0d0b07;height:62px}
+header .logo{width:48px;height:48px;margin:0}header .logo b{font-size:15px}
+header h1{font-size:20px;font-weight:500}header small{color:#cbbd8d;font-style:italic;font-size:12px}
 header .der{margin-left:auto;display:flex;align-items:center;gap:14px}
-header input{width:240px;border-radius:999px;padding:9px 16px}
+header input{width:230px;border-radius:999px;padding:8px 16px}
 .admin{font-size:13px}.admin small{display:block;color:#b8ad8f;font-style:normal}
-aside{position:fixed;top:75px;bottom:0;left:0;width:185px;background:#0d0b07;border-right:1px solid #d4af3722;padding:16px 12px}
-nav button{width:100%;background:none;border:1px solid transparent;color:#e8dfc4;text-align:left;padding:11px 12px;border-radius:10px;font-size:15px;margin-bottom:4px}
+aside{position:fixed;top:62px;bottom:0;left:0;width:180px;background:#0d0b07;border-right:1px solid #d4af3722;padding:12px;display:flex;flex-direction:column;overflow-y:auto}
+nav button{width:100%;background:none;border:1px solid transparent;color:#e8dfc4;text-align:left;padding:8px 11px;border-radius:10px;font-size:14px;margin-bottom:2px}
 nav button small{display:block;font-size:11px;color:#b8ad8f}
 nav button.activo{background:#d4af3726;border-color:#d4af3788;color:#e8c95c}
-aside .ver{position:absolute;bottom:16px;left:16px;font-size:12px;color:#b8ad8f}
-main{margin-left:185px;padding:20px 24px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
-.top h2{font-size:32px;font-weight:500}.top em{color:#e8c95c;font-size:19px}
-.online{border:1px solid #2e7d32;color:#7ee787;border-radius:999px;padding:6px 16px;font-size:13px}
-.cajaInfo{text-align:right;color:#b8ad8f;font-size:12px;margin-top:6px}
-.vista{display:none;margin-top:16px}.vista.activa{display:block}
-/* POS */
-.pos{display:grid;grid-template-columns:390px 1fr;gap:18px;align-items:start}
-.panel{background:#12100bcc;border:1px solid #d4af3744;border-radius:16px;padding:16px}
-.panel h3{font-size:18px;font-weight:500;margin-bottom:12px}
-.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #d4af3722}
-.item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#222}
-.item .nom{font-size:15px}.item .det{color:#b8ad8f;font-size:12px;margin:2px 0 8px}
-.qty{display:inline-flex;align-items:center;gap:12px;border:1px solid #d4af3744;border-radius:8px;padding:3px 10px}
-.qty button{background:none;border:0;color:#e8c95c;font-size:17px}
-.item .pr{text-align:right}.item .pr b{font-size:17px}.item .pr span{display:block;color:#b8ad8f;font-size:12px}
-.basura{background:none;border:0;font-size:15px;margin-left:8px}
-#resultados{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-#resultados button{background:#1a1710;border:1px solid #d4af3744;color:#f5efe0;border-radius:10px;padding:9px;text-align:left;font-size:13px}
-.resumen{margin-top:14px;line-height:2;font-size:15px}
+#salir{width:100%;margin-top:14px;background:none;border:1px solid #3a3527;color:#e8dfc4;padding:9px;border-radius:10px}
+aside .ver{margin-top:auto;padding-top:14px;font-size:12px;color:#b8ad8f}
+main{margin-left:180px;padding:12px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top h2{font-size:26px;font-weight:500;display:inline}
+.top em{color:#e8c95c;font-size:16px;margin-left:10px}
+.online{border:1px solid #2e7d32;color:#7ee787;border-radius:999px;padding:4px 14px;font-size:12px}
+.cajaInfo{color:#b8ad8f;font-size:12px;margin-left:10px}
+.vista{display:none;margin-top:10px}.vista.activa{display:block}
+.pos{display:grid;grid-template-columns:400px 1fr;gap:14px;align-items:start}
+.panel{background:#12100bcc;border:1px solid #d4af3744;border-radius:16px;padding:13px}
+.panel h3{font-size:17px;font-weight:500;margin-bottom:8px}
+#resultados{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;max-height:190px;overflow-y:auto}
+.pick{display:flex;gap:9px;align-items:center;background:#1a1710;border:1px solid #d4af3744;color:#f5efe0;border-radius:11px;padding:7px;text-align:left;font-size:12px}
+.pick img{width:46px;height:46px;object-fit:cover;border-radius:8px;background:#222;flex:none}
+.pick b{font-size:13px;display:block}
+.item{display:grid;grid-template-columns:50px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid #d4af3722}
+.item img{width:50px;height:50px;object-fit:cover;border-radius:9px;background:#222}
+.item .nom{font-size:14px}.item .det{color:#b8ad8f;font-size:11px;margin:1px 0 5px}
+.qty{display:inline-flex;align-items:center;gap:11px;border:1px solid #d4af3744;border-radius:8px;padding:1px 9px}
+.qty button{background:none;border:0;color:#e8c95c;font-size:16px}
+.item .pr{text-align:right}.item .pr b{font-size:16px}.item .pr span{display:block;color:#b8ad8f;font-size:11px}
+.basura{background:none;border:0;font-size:14px;margin-left:7px}
+.resumen{margin-top:9px;line-height:1.9;font-size:14px}
 .resumen div{display:flex;justify-content:space-between;align-items:center}
-.resumen input{width:110px;padding:7px;text-align:right}
-.totalBox{border:1px solid #d4af3788;border-radius:16px;padding:16px 22px;background:radial-gradient(circle at 80% 50%,#2e250e,#12100b 70%);text-align:right}
-.totalBox label{float:left;letter-spacing:2px;font-size:13px;color:#cbbd8d;padding-top:14px}
-.totalBox .monto{font-size:64px;color:#f0d06a;line-height:1}
-.totalBox .usd{color:#e8dfc4;margin-top:4px}
-.tasa{display:inline-block;border:1px solid #d4af3755;border-radius:999px;padding:4px 14px;font-size:13px;margin-top:8px;color:#e8c95c}
-.monedas{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:16px 0;border:1px solid #d4af3766;border-radius:14px;overflow:hidden}
-.monedas button{padding:16px;background:#171410;color:#cbbd8d;border:0;font-size:20px}
+.resumen input{width:105px;padding:5px;text-align:right}
+.totalBox{border:1px solid #d4af3788;border-radius:16px;padding:10px 20px;background:radial-gradient(circle at 80% 50%,#2e250e,#12100b 70%);text-align:right}
+.totalBox label{float:left;letter-spacing:2px;font-size:12px;color:#cbbd8d;padding-top:12px}
+.totalBox .monto{font-size:46px;color:#f0d06a;line-height:1}
+.totalBox .usd{color:#e8dfc4;font-size:14px}
+.tasa{display:inline-block;border:1px solid #d4af3755;border-radius:999px;padding:3px 13px;font-size:12px;margin-top:5px;color:#e8c95c}
+.monedas{display:grid;grid-template-columns:1fr 1fr;margin:11px 0;border:1px solid #d4af3766;border-radius:13px;overflow:hidden}
+.monedas button{padding:11px;background:#171410;color:#cbbd8d;border:0;font-size:17px}
 .monedas button.activo{background:linear-gradient(135deg,#c9a227,#f0d06a);color:#171205;font-weight:700}
-.pagaLabel{letter-spacing:2px;font-size:12px;color:#cbbd8d;margin-bottom:7px}
-#paga{font-size:34px;color:#f0d06a;padding:12px 18px;border-color:#d4af37}
-#equivale{margin:9px 2px;color:#e8dfc4;font-size:16px}
-.billetes{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:9px}
-.billetes button{flex:1;min-width:78px;padding:12px 6px;background:#171410;border:1px solid #d4af3755;color:#f5efe0;border-radius:10px;font-size:16px}
-.abajo{display:grid;grid-template-columns:1fr 330px;gap:18px;margin-top:18px;align-items:stretch}
-.vueltoBox{border:2px solid #d4af37;border-radius:18px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 60%,#33290f,#12100b 75%);box-shadow:0 0 34px #d4af3733}
-.vueltoBox h3{font-size:22px;letter-spacing:1px}
-.vueltoBox .tag{background:#e8c95c;color:#171205;border-radius:6px;padding:2px 9px;font-size:12px;vertical-align:middle}
-.vueltoBox p{color:#cbbd8d;font-size:12px;letter-spacing:2px;margin:5px 0 8px}
-.vueltoBox .monto{font-size:76px;color:#f0d06a;line-height:1.05}
-.alerta{display:none;margin-top:12px;border:1px solid #d4af37;border-radius:8px;padding:7px;color:#f0d06a;font-weight:700}
-.metodos{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
-.metodos button{padding:16px 6px;background:#171410;border:1px solid #d4af3744;color:#f5efe0;border-radius:13px;font-size:16px}
+.pagaLabel{letter-spacing:2px;font-size:11px;color:#cbbd8d;margin-bottom:5px}
+#paga{font-size:27px;color:#f0d06a;padding:8px 16px;border-color:#d4af37}
+#equivale{margin:6px 2px;color:#e8dfc4;font-size:14px}
+.billetes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.billetes button{flex:1;min-width:72px;padding:9px 5px;background:#171410;border:1px solid #d4af3755;color:#f5efe0;border-radius:10px;font-size:15px}
+.abajo{display:grid;grid-template-columns:1fr 330px;gap:14px;margin-top:12px;align-items:stretch}
+.vueltoBox{border:2px solid #d4af37;border-radius:18px;padding:12px;text-align:center;background:radial-gradient(circle at 50% 60%,#33290f,#12100b 75%);box-shadow:0 0 30px #d4af3733}
+.vueltoBox h3{font-size:19px;letter-spacing:1px}
+.vueltoBox .tag{background:#e8c95c;color:#171205;border-radius:6px;padding:2px 9px;font-size:11px;vertical-align:middle}
+.vueltoBox p{color:#cbbd8d;font-size:11px;letter-spacing:2px;margin:3px 0 4px}
+.vueltoBox .monto{font-size:54px;color:#f0d06a;line-height:1.05}
+.alerta{display:none;margin-top:8px;border:1px solid #d4af37;border-radius:8px;padding:5px;color:#f0d06a;font-weight:700;font-size:14px}
+.metodos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:9px}
+.metodos button{padding:9px 4px;background:#171410;border:1px solid #d4af3744;color:#f5efe0;border-radius:12px;font-size:13px}
 .metodos button.activo{border-color:#e8c95c;background:#d4af3722;color:#f0d06a}
-#cobrar{font-size:19px;text-align:left;line-height:1.25}
-#cancelarVenta{width:100%;margin-top:11px;padding:13px;background:none;border:1px solid #3a3527;color:#e8dfc4;border-radius:12px;font-size:15px}
-#ticket{display:none;background:#fff;color:#111;max-width:320px;margin:18px auto;padding:18px;font-family:monospace;font-size:13px;white-space:pre-wrap}
-/* INVENTARIO */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+#cobrar{font-size:17px}
+#cancelarVenta{width:100%;margin-top:8px;padding:10px;background:none;border:1px solid #3a3527;color:#e8dfc4;border-radius:12px;font-size:14px}
+#ticket{display:none;background:#fff;color:#111;max-width:320px;margin:16px auto;padding:18px;font-family:monospace;font-size:13px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px}
 .prod{background:#14120d;border:1px solid #d4af3733;border-radius:16px;overflow:hidden}
-.prod img{width:100%;height:140px;object-fit:cover;background:#222}
-.prod .info{padding:12px}.precio{color:#e8c95c;font-weight:700;font-size:17px}
-.meta{color:#b8ad8f;font-size:12px;margin:3px 0 10px}
+.prod img{width:100%;height:135px;object-fit:cover;background:#222}
+.prod .info{padding:11px}.precio{color:#e8c95c;font-weight:700;font-size:16px}
+.meta{color:#b8ad8f;font-size:12px;margin:3px 0 9px}
 .acciones{display:flex;gap:8px}.acciones button{flex:1;padding:9px;border:0;border-radius:9px;background:linear-gradient(135deg,#b8912a,#e8c95c);font-weight:700}
 .borrar{background:#3a1717!important;color:#ff9a9a}
-#formProd{background:#14120d;border:1px solid #d4af3744;border-radius:16px;padding:18px;margin:14px 0;display:none}
-#formProd input,#formProd select{margin-bottom:11px}
-.fila{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-#previa{width:110px;height:110px;object-fit:cover;border-radius:12px;display:none;margin-bottom:11px}
-label.chk{font-size:13px;color:#b8ad8f;display:block;margin-bottom:11px}
+#formProd{background:#14120d;border:1px solid #d4af3744;border-radius:16px;padding:16px;margin:13px 0;display:none}
+#formProd input,#formProd select{margin-bottom:10px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#previa{width:105px;height:105px;object-fit:cover;border-radius:12px;display:none;margin-bottom:10px}
+label.chk{font-size:13px;color:#b8ad8f;display:block;margin-bottom:10px}
 label.chk input{width:auto;margin-right:7px}
 @media(max-width:1050px){.pos,.abajo{grid-template-columns:1fr}}
-@media(max-width:800px){aside{display:none}main{margin:0;padding:16px}header input{display:none}.totalBox .monto{font-size:46px}.vueltoBox .monto{font-size:54px}}
+@media(max-width:800px){aside{display:none}main{margin:0;padding:14px}header input{display:none}.totalBox .monto{font-size:40px}.vueltoBox .monto{font-size:46px}}
 @media print{body *{display:none}#ticket{display:block}}
 </style>
 </head>
@@ -134,22 +134,22 @@ label.chk input{width:auto;margin-right:7px}
       <button data-v="reportes">📊 Reportes</button>
       <button data-v="config">⚙ Configuración</button>
     </nav>
-    <button id="salir" style="width:100%;margin-top:18px;background:none;border:1px solid #3a3527;color:#e8dfc4;padding:10px;border-radius:10px">Cerrar sesión</button>
+    <button id="salir">Cerrar sesión</button>
     <div class="ver">🛡 POS v1.0<br>Uso interno</div>
   </aside>
 
   <main>
     <div class="top">
       <div><h2 id="titulo">Facturación en tienda</h2><em id="subtitulo">POS · Cobro en caja</em></div>
-      <div><span class="online">● En línea</span><div class="cajaInfo">Caja 01 · Turno mañana</div></div>
+      <div><span class="online">● En línea</span><span class="cajaInfo">Caja 01 · Turno mañana</span></div>
     </div>
 
     <section id="v-facturacion" class="vista activa">
       <div class="pos">
         <div class="panel">
           <h3>🎁 Productos</h3>
-          <div id="lineas"><p class="sub">Buscá un producto abajo para agregarlo.</p></div>
-          <input id="buscarVenta" placeholder="+ Buscar o escanear producto..." style="margin-top:14px">
+          <div id="lineas"><p class="sub">Tocá un producto de abajo para agregarlo.</p></div>
+          <input id="buscarVenta" placeholder="+ Buscar o escanear producto..." style="margin-top:10px">
           <div id="resultados"></div>
           <div class="resumen">
             <div><span>Subtotal</span><b id="subtotal">C$ 0</b></div>
@@ -165,23 +165,24 @@ label.chk input{width:auto;margin-right:7px}
             <span class="tasa">◎ Tasa de cambio C$ 36.58 por dólar</span>
           </div>
           <div class="monedas">
-            <button id="monC" onclick="moneda('C')">C$ Córdobas</button>
-            <button id="monU" class="activo" onclick="moneda('U')">US$ Dólares ✓</button>
+            <button id="monC" class="activo" onclick="moneda('C')">C$ Córdobas ✓</button>
+            <button id="monU" onclick="moneda('U')">US$ Dólares</button>
           </div>
           <div class="pagaLabel">PAGA CON</div>
-          <input id="paga" type="number" min="0" placeholder="US$ 0">
+          <input id="paga" type="number" min="0" placeholder="C$ 0">
           <div id="equivale">= C$ 0</div>
+          <div class="billetes">
+            <button onclick="billete('C',100)">C$ 100</button>
+            <button onclick="billete('C',200)">C$ 200</button>
+            <button onclick="billete('C',500)">C$ 500</button>
+            <button onclick="billete('C',1000)">C$ 1000</button>
+          </div>
           <div class="billetes">
             <button onclick="billete('U',5)">US$ 5</button>
             <button onclick="billete('U',10)">US$ 10</button>
             <button onclick="billete('U',20)">US$ 20</button>
             <button onclick="billete('U',50)">US$ 50</button>
             <button onclick="billete('U',100)">US$ 100</button>
-          </div>
-          <div class="billetes" style="justify-content:flex-end">
-            <button style="flex:0 1 110px" onclick="billete('C',100)">C$ 100</button>
-            <button style="flex:0 1 110px" onclick="billete('C',200)">C$ 200</button>
-            <button style="flex:0 1 110px" onclick="billete('C',1000)">C$ 1000</button>
           </div>
         </div>
       </div>
@@ -201,7 +202,7 @@ label.chk input{width:auto;margin-right:7px}
             <button data-m="LAFISE">🏛<br>LAFISE</button>
             <button data-m="Banpro">🏛<br>Banpro</button>
           </div>
-          <button class="btnOro" id="cobrar">🧾 Cobrar<br>e imprimir recibo</button>
+          <button class="btnOro" id="cobrar">🧾 Cobrar e imprimir recibo</button>
           <button id="cancelarVenta">✕ Cancelar venta</button>
         </div>
       </div>
@@ -210,7 +211,7 @@ label.chk input{width:auto;margin-right:7px}
 
     <section id="v-inventario" class="vista">
       <button class="btnOro" id="nuevo" style="width:auto">+ Nuevo producto</button>
-      <input id="buscar" placeholder="Buscar producto..." style="margin-top:14px">
+      <input id="buscar" placeholder="Buscar producto..." style="margin-top:13px">
       <form id="formProd">
         <img id="previa"><input type="file" id="foto" accept="image/*">
         <input id="nombre" placeholder="Nombre del producto" required>
@@ -227,8 +228,8 @@ label.chk input{width:auto;margin-right:7px}
         <div class="acciones"><button>Guardar producto</button>
         <button type="button" id="cancelar" class="borrar">Cancelar</button></div>
       </form>
-      <div class="grid" id="lista" style="margin-top:16px"></div>
-      <p class="sub" id="vacio" style="margin-top:16px"></p>
+      <div class="grid" id="lista" style="margin-top:15px"></div>
+      <p class="sub" id="vacio" style="margin-top:15px"></p>
     </section>
 
     <section id="v-pedidos" class="vista"><p class="sub">Pedidos: próximamente.</p></section>
@@ -245,7 +246,7 @@ label.chk input{width:auto;margin-right:7px}
 <script>
 firebase.initializeApp({apiKey:"AIzaSyD2NhD2bUGlZoTSRhwlFymW8f7WNC-RpPY",authDomain:"oikospos-lis.firebaseapp.com",databaseURL:"https://oikospos-lis-default-rtdb.firebaseio.com",projectId:"oikospos-lis",storageBucket:"oikospos-lis.firebasestorage.app",messagingSenderId:"685704202441",appId:"1:685704202441:web:56041af502b82b560ca518"});
 const auth=firebase.auth(),db=firebase.database(),TASA=36.58;
-let productos={},editando=null,fotoData="",carrito={},mon='U',metodo='Efectivo';
+let productos={},editando=null,fotoData="",carrito={},mon='C',metodo='Efectivo';
 const fmt=n=>n.toLocaleString('es-NI',{maximumFractionDigits:2});
 const C$=n=>'C$ '+fmt(n), U$=n=>'US$ '+fmt(n);
 
@@ -260,7 +261,6 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  titulo.textContent=b.dataset.v==='facturacion'?'Facturación en tienda':b.textContent.trim();
  subtitulo.textContent=b.dataset.v==='facturacion'?'POS · Cobro en caja':'';});
 
-/* INVENTARIO */
 nuevo.onclick=()=>{editando=null;fotoData="";formProd.reset();visible.checked=true;previa.style.display='none';formProd.style.display='block';};
 cancelar.onclick=()=>formProd.style.display='none';
 buscar.oninput=pintar;
@@ -287,13 +287,13 @@ window.editar=id=>{const p=productos[id];editando=id;fotoData=p.foto||"";
  previa.src=fotoData;previa.style.display=fotoData?'block':'none';formProd.style.display='block';window.scrollTo(0,0);};
 window.borrar=id=>{if(confirm('¿Borrar '+productos[id].nombre+'?'))db.ref('productos/'+id).remove();};
 
-/* FACTURACIÓN */
 buscarVenta.oninput=buscarProductos;
 function buscarProductos(){const q=buscarVenta.value.toLowerCase();
  resultados.innerHTML=Object.entries(productos)
  .filter(([i,p])=>p.nombre.toLowerCase().includes(q))
- .map(([id,p])=>`<button ${p.stock<1?'disabled style="opacity:.4"':''} onclick="agregar('${id}')">
- + ${p.nombre}<br><span class="gold">${C$(p.precio)}</span> · Stock ${p.stock}</button>`).join('');}
+ .map(([id,p])=>`<button class="pick" ${p.stock<1?'disabled style="opacity:.4"':''} onclick="agregar('${id}')">
+ ${p.foto?`<img src="${p.foto}">`:'<img alt="">'}
+ <span><b>${p.nombre}</b><span class="gold">${C$(p.precio)}</span> · Stock ${p.stock}</span></button>`).join('');}
 window.agregar=id=>{if((carrito[id]||0)>=productos[id].stock)return alert('No hay más existencias.');
  carrito[id]=(carrito[id]||0)+1;pintarCarrito();};
 window.cambiar=(id,d)=>{carrito[id]=(carrito[id]||0)+d;
@@ -320,7 +320,7 @@ function pintarCarrito(){const ids=Object.keys(carrito);
   <button onclick="cambiar('${id}',1)">+</button></span>
   <button class="basura" onclick="quitar('${id}')">🗑</button></div>
   <div class="pr"><b>${C$(p.precio*carrito[id])}</b><span>≈ ${U$(p.precio*carrito[id]/TASA)}</span></div>
- </div>`;}).join(''):'<p class="sub">Buscá un producto abajo para agregarlo.</p>';
+ </div>`;}).join(''):'<p class="sub">Tocá un producto de abajo para agregarlo.</p>';
  const t=totales();
  subtotal.textContent=C$(t.sub);total.textContent=C$(t.tot);
  totalUsd.textContent='≈ '+U$(t.tot/TASA);
@@ -329,7 +329,7 @@ function pintarCarrito(){const ids=Object.keys(carrito);
  vueltoUsd.textContent='≈ '+U$(t.vuelto/TASA);
  alerta.style.display=t.vuelto>0?'block':'none';}
 descuento.oninput=paga.oninput=pintarCarrito;
-cancelarVenta.onclick=()=>{carrito={};paga.value="";descuento.value=0;pintarCarrito();};
+cancelarVenta.onclick=()=>{carrito={};paga.value="";descuento.value=0;moneda('C');pintarCarrito();};
 
 cobrar.onclick=async()=>{
  const ids=Object.keys(carrito);
