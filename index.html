@@ -5,48 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LIS Creations · OikosPOS</title>
 <style>
-*{box-sizing:border-box;margin:0;font-family:system-ui,Arial,sans-serif}
-body{background:#0d0d0f;color:#f5efe0;min-height:100vh}
-.gold{color:#d4af37}
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,#2a2210,#0d0d0f 65%)}
-.card{width:100%;max-width:380px;background:#16161a;border:1px solid #d4af3755;border-radius:20px;padding:32px 26px;text-align:center}
-.logo{width:92px;height:92px;margin:0 auto 14px;border:2px solid #d4af37;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d4af37}
+*{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif}
+body{background:#0a0906;color:#f5efe0;min-height:100vh}
+button{cursor:pointer;font-family:inherit}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #d4af3755;background:#12100b;color:#fff;font-size:15px;font-family:inherit}
+.gold{color:#e8c95c}
+/* LOGIN */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,#2a2210,#0a0906 65%)}
+.card{width:100%;max-width:380px;background:#14120d;border:1px solid #d4af3766;border-radius:20px;padding:32px 26px;text-align:center}
+.logo{width:92px;height:92px;margin:0 auto 14px;border:2px solid #d4af37;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e8c95c}
 .logo b{font-size:30px;letter-spacing:3px}.logo span{font-size:8px;letter-spacing:2px}
-.sub{color:#b8ad8f;font-size:13px;margin-bottom:18px}
-input,select{width:100%;padding:12px;margin-bottom:11px;border-radius:10px;border:1px solid #3a3a40;background:#0d0d0f;color:#fff;font-size:15px}
-button{padding:13px 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#b8912a,#e8c95c);color:#171205;font-weight:700;font-size:15px;cursor:pointer}
-.w100{width:100%}#error{color:#ff8a8a;font-size:13px;min-height:18px;margin-bottom:8px}
+.sub{color:#b8ad8f;font-size:13px;margin-bottom:16px}
+#login input{margin-bottom:11px}
+.btnOro{padding:14px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#b8912a,#f0d06a);color:#171205;font-weight:700;font-size:16px;width:100%}
+#error{color:#ff8a8a;font-size:13px;min-height:18px;margin-bottom:8px}
 .foot{margin-top:16px;font-size:11px;color:#8a8064}
 #app{display:none}
-aside{position:fixed;inset:0 auto 0 0;width:210px;background:#111114;border-right:1px solid #d4af3733;padding:18px 14px}
-aside .logo{width:68px;height:68px}aside .logo b{font-size:21px}
-nav button{width:100%;background:none;color:#e8dfc4;text-align:left;margin-top:5px;font-weight:500}
-nav button.activo{background:#d4af3722;color:#d4af37}
-main{margin-left:210px;padding:22px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
-.pill{border:1px solid #d4af3755;border-radius:999px;padding:7px 14px;font-size:13px;color:#e8c95c}
-.vista{display:none}.vista.activa{display:block}
+/* HEADER + SIDEBAR */
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid #d4af3733;background:#0d0b07}
+header .logo{width:54px;height:54px;margin:0}header .logo b{font-size:17px}
+header h1{font-size:22px;font-weight:500}header small{color:#cbbd8d;font-style:italic}
+header .der{margin-left:auto;display:flex;align-items:center;gap:14px}
+header input{width:240px;border-radius:999px;padding:9px 16px}
+.admin{font-size:13px}.admin small{display:block;color:#b8ad8f;font-style:normal}
+aside{position:fixed;top:75px;bottom:0;left:0;width:185px;background:#0d0b07;border-right:1px solid #d4af3722;padding:16px 12px}
+nav button{width:100%;background:none;border:1px solid transparent;color:#e8dfc4;text-align:left;padding:11px 12px;border-radius:10px;font-size:15px;margin-bottom:4px}
+nav button small{display:block;font-size:11px;color:#b8ad8f}
+nav button.activo{background:#d4af3726;border-color:#d4af3788;color:#e8c95c}
+aside .ver{position:absolute;bottom:16px;left:16px;font-size:12px;color:#b8ad8f}
+main{margin-left:185px;padding:20px 24px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
+.top h2{font-size:32px;font-weight:500}.top em{color:#e8c95c;font-size:19px}
+.online{border:1px solid #2e7d32;color:#7ee787;border-radius:999px;padding:6px 16px;font-size:13px}
+.cajaInfo{text-align:right;color:#b8ad8f;font-size:12px;margin-top:6px}
+.vista{display:none;margin-top:16px}.vista.activa{display:block}
+/* POS */
+.pos{display:grid;grid-template-columns:390px 1fr;gap:18px;align-items:start}
+.panel{background:#12100bcc;border:1px solid #d4af3744;border-radius:16px;padding:16px}
+.panel h3{font-size:18px;font-weight:500;margin-bottom:12px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #d4af3722}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#222}
+.item .nom{font-size:15px}.item .det{color:#b8ad8f;font-size:12px;margin:2px 0 8px}
+.qty{display:inline-flex;align-items:center;gap:12px;border:1px solid #d4af3744;border-radius:8px;padding:3px 10px}
+.qty button{background:none;border:0;color:#e8c95c;font-size:17px}
+.item .pr{text-align:right}.item .pr b{font-size:17px}.item .pr span{display:block;color:#b8ad8f;font-size:12px}
+.basura{background:none;border:0;font-size:15px;margin-left:8px}
+#resultados{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#resultados button{background:#1a1710;border:1px solid #d4af3744;color:#f5efe0;border-radius:10px;padding:9px;text-align:left;font-size:13px}
+.resumen{margin-top:14px;line-height:2;font-size:15px}
+.resumen div{display:flex;justify-content:space-between;align-items:center}
+.resumen input{width:110px;padding:7px;text-align:right}
+.totalBox{border:1px solid #d4af3788;border-radius:16px;padding:16px 22px;background:radial-gradient(circle at 80% 50%,#2e250e,#12100b 70%);text-align:right}
+.totalBox label{float:left;letter-spacing:2px;font-size:13px;color:#cbbd8d;padding-top:14px}
+.totalBox .monto{font-size:64px;color:#f0d06a;line-height:1}
+.totalBox .usd{color:#e8dfc4;margin-top:4px}
+.tasa{display:inline-block;border:1px solid #d4af3755;border-radius:999px;padding:4px 14px;font-size:13px;margin-top:8px;color:#e8c95c}
+.monedas{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:16px 0;border:1px solid #d4af3766;border-radius:14px;overflow:hidden}
+.monedas button{padding:16px;background:#171410;color:#cbbd8d;border:0;font-size:20px}
+.monedas button.activo{background:linear-gradient(135deg,#c9a227,#f0d06a);color:#171205;font-weight:700}
+.pagaLabel{letter-spacing:2px;font-size:12px;color:#cbbd8d;margin-bottom:7px}
+#paga{font-size:34px;color:#f0d06a;padding:12px 18px;border-color:#d4af37}
+#equivale{margin:9px 2px;color:#e8dfc4;font-size:16px}
+.billetes{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:9px}
+.billetes button{flex:1;min-width:78px;padding:12px 6px;background:#171410;border:1px solid #d4af3755;color:#f5efe0;border-radius:10px;font-size:16px}
+.abajo{display:grid;grid-template-columns:1fr 330px;gap:18px;margin-top:18px;align-items:stretch}
+.vueltoBox{border:2px solid #d4af37;border-radius:18px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 60%,#33290f,#12100b 75%);box-shadow:0 0 34px #d4af3733}
+.vueltoBox h3{font-size:22px;letter-spacing:1px}
+.vueltoBox .tag{background:#e8c95c;color:#171205;border-radius:6px;padding:2px 9px;font-size:12px;vertical-align:middle}
+.vueltoBox p{color:#cbbd8d;font-size:12px;letter-spacing:2px;margin:5px 0 8px}
+.vueltoBox .monto{font-size:76px;color:#f0d06a;line-height:1.05}
+.alerta{display:none;margin-top:12px;border:1px solid #d4af37;border-radius:8px;padding:7px;color:#f0d06a;font-weight:700}
+.metodos{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.metodos button{padding:16px 6px;background:#171410;border:1px solid #d4af3744;color:#f5efe0;border-radius:13px;font-size:16px}
+.metodos button.activo{border-color:#e8c95c;background:#d4af3722;color:#f0d06a}
+#cobrar{font-size:19px;text-align:left;line-height:1.25}
+#cancelarVenta{width:100%;margin-top:11px;padding:13px;background:none;border:1px solid #3a3527;color:#e8dfc4;border-radius:12px;font-size:15px}
+#ticket{display:none;background:#fff;color:#111;max-width:320px;margin:18px auto;padding:18px;font-family:monospace;font-size:13px;white-space:pre-wrap}
+/* INVENTARIO */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.prod{background:#16161a;border:1px solid #2c2c31;border-radius:16px;overflow:hidden}
+.prod{background:#14120d;border:1px solid #d4af3733;border-radius:16px;overflow:hidden}
 .prod img{width:100%;height:140px;object-fit:cover;background:#222}
-.prod .info{padding:12px}.prod h3{font-size:15px;margin-bottom:4px}
-.precio{color:#e8c95c;font-weight:700}
+.prod .info{padding:12px}.precio{color:#e8c95c;font-weight:700;font-size:17px}
 .meta{color:#b8ad8f;font-size:12px;margin:3px 0 10px}
-.acciones{display:flex;gap:8px}.acciones button{flex:1;padding:9px;font-size:13px}
-.borrar{background:#3a1717;color:#ff9a9a}
-#formProd{background:#16161a;border:1px solid #d4af3744;border-radius:16px;padding:18px;margin-bottom:18px;display:none}
+.acciones{display:flex;gap:8px}.acciones button{flex:1;padding:9px;border:0;border-radius:9px;background:linear-gradient(135deg,#b8912a,#e8c95c);font-weight:700}
+.borrar{background:#3a1717!important;color:#ff9a9a}
+#formProd{background:#14120d;border:1px solid #d4af3744;border-radius:16px;padding:18px;margin:14px 0;display:none}
+#formProd input,#formProd select{margin-bottom:11px}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 #previa{width:110px;height:110px;object-fit:cover;border-radius:12px;display:none;margin-bottom:11px}
-label{font-size:13px;color:#b8ad8f;display:block;margin-bottom:11px}
-label input{width:auto;margin-right:7px}
-.pos{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
-.carrito{background:#16161a;border:1px solid #d4af3744;border-radius:16px;padding:16px;position:sticky;top:16px}
-.linea{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #2c2c31;font-size:14px}
-.linea button{padding:4px 10px;font-size:14px}
-.totales{font-size:15px;margin:12px 0;line-height:1.7}
-.grande{font-size:24px;color:#e8c95c;font-weight:800}
-#ticket{display:none;background:#fff;color:#111;max-width:320px;margin:18px auto;padding:18px;font-family:monospace;font-size:13px;white-space:pre-wrap}
-@media(max-width:800px){aside{display:none}main{margin:0;padding:16px}.fila,.pos{grid-template-columns:1fr}.carrito{position:static}}
+label.chk{font-size:13px;color:#b8ad8f;display:block;margin-bottom:11px}
+label.chk input{width:auto;margin-right:7px}
+@media(max-width:1050px){.pos,.abajo{grid-template-columns:1fr}}
+@media(max-width:800px){aside{display:none}main{margin:0;padding:16px}header input{display:none}.totalBox .monto{font-size:46px}.vueltoBox .monto{font-size:54px}}
 @media print{body *{display:none}#ticket{display:block}}
 </style>
 </head>
@@ -58,59 +108,109 @@ label input{width:auto;margin-right:7px}
     <p class="sub">Todo en regalos · Malpaisillo, León</p>
     <input type="email" id="correo" placeholder="Correo" required>
     <input type="password" id="clave" placeholder="Contraseña" required>
-    <p id="error"></p><button class="w100">Ingresar</button>
+    <p id="error"></p><button class="btnOro">Ingresar</button>
     <p class="foot">Powered by OikosPOS by KoinéOS</p>
   </form>
 </section>
 
 <section id="app">
-  <aside>
+  <header>
     <div class="logo"><b>LIS</b><span>CREATIONS</span></div>
+    <div><h1>LIS_Creations</h1><small>Todo en regalos</small></div>
+    <div class="der">
+      <input placeholder="🔍 Buscar pedido, cliente...">
+      <span>🔔</span>
+      <div class="admin">Admin<small>Panel interno</small></div>
+    </div>
+  </header>
+  <aside>
     <nav>
-      <button data-v="facturacion" class="activo">Facturación</button>
-      <button data-v="inventario">Inventario</button>
-      <button data-v="clientes">Clientes</button>
-      <button data-v="caja">Caja</button>
-      <button data-v="reportes">Reportes</button>
-      <button data-v="config">Configuración</button>
+      <button data-v="facturacion" class="activo">▦ POS<small>Tienda</small></button>
+      <button data-v="pedidos">👜 Pedidos</button>
+      <button data-v="inventario">👤 Productos</button>
+      <button data-v="clientes">👤 Clientes</button>
+      <button data-v="pagos">▭ Pagos</button>
+      <button data-v="inventario">⬡ Inventario</button>
+      <button data-v="reportes">📊 Reportes</button>
+      <button data-v="config">⚙ Configuración</button>
     </nav>
-    <button id="salir" class="w100" style="margin-top:24px;background:none;border:1px solid #3a3a40;color:#e8dfc4">Cerrar sesión</button>
+    <button id="salir" style="width:100%;margin-top:18px;background:none;border:1px solid #3a3527;color:#e8dfc4;padding:10px;border-radius:10px">Cerrar sesión</button>
+    <div class="ver">🛡 POS v1.0<br>Uso interno</div>
   </aside>
 
   <main>
-    <div class="top"><h2 id="titulo">Facturación</h2>
-      <span class="pill">Caja cerrada · Tasa C$36.58</span></div>
+    <div class="top">
+      <div><h2 id="titulo">Facturación en tienda</h2><em id="subtitulo">POS · Cobro en caja</em></div>
+      <div><span class="online">● En línea</span><div class="cajaInfo">Caja 01 · Turno mañana</div></div>
+    </div>
 
     <section id="v-facturacion" class="vista activa">
       <div class="pos">
-        <div>
-          <input id="buscarVenta" placeholder="Buscar producto para vender...">
-          <div class="grid" id="listaVenta"></div>
-        </div>
-        <div class="carrito">
-          <h3>Venta actual</h3>
-          <div id="lineas"><p class="meta">Tocá un producto para agregarlo.</p></div>
-          <div class="totales">
-            Subtotal: <b id="subtotal">C$0.00</b><br>
-            <input id="descuento" type="number" min="0" value="0" placeholder="Descuento C$" style="margin-top:8px">
-            Total: <span class="grande" id="total">C$0.00</span><br>
-            <span class="meta" id="totalUsd">US$0.00</span>
+        <div class="panel">
+          <h3>🎁 Productos</h3>
+          <div id="lineas"><p class="sub">Buscá un producto abajo para agregarlo.</p></div>
+          <input id="buscarVenta" placeholder="+ Buscar o escanear producto..." style="margin-top:14px">
+          <div id="resultados"></div>
+          <div class="resumen">
+            <div><span>Subtotal</span><b id="subtotal">C$ 0</b></div>
+            <div><span>Descuento</span><input id="descuento" type="number" min="0" value="0"></div>
           </div>
-          <select id="pago">
-            <option>Efectivo</option><option>Transferencia</option>
-            <option>Tarjeta</option><option>Crédito</option>
-          </select>
-          <input id="recibido" type="number" min="0" placeholder="Efectivo recibido C$">
-          <p class="meta" id="vuelto">Vuelto: C$0.00</p>
-          <button class="w100" id="cobrar">Cobrar e imprimir</button>
+        </div>
+
+        <div>
+          <div class="totalBox">
+            <label>TOTAL A PAGAR</label>
+            <div class="monto" id="total">C$ 0</div>
+            <div class="usd" id="totalUsd">≈ US$ 0.00</div>
+            <span class="tasa">◎ Tasa de cambio C$ 36.58 por dólar</span>
+          </div>
+          <div class="monedas">
+            <button id="monC" onclick="moneda('C')">C$ Córdobas</button>
+            <button id="monU" class="activo" onclick="moneda('U')">US$ Dólares ✓</button>
+          </div>
+          <div class="pagaLabel">PAGA CON</div>
+          <input id="paga" type="number" min="0" placeholder="US$ 0">
+          <div id="equivale">= C$ 0</div>
+          <div class="billetes">
+            <button onclick="billete('U',5)">US$ 5</button>
+            <button onclick="billete('U',10)">US$ 10</button>
+            <button onclick="billete('U',20)">US$ 20</button>
+            <button onclick="billete('U',50)">US$ 50</button>
+            <button onclick="billete('U',100)">US$ 100</button>
+          </div>
+          <div class="billetes" style="justify-content:flex-end">
+            <button style="flex:0 1 110px" onclick="billete('C',100)">C$ 100</button>
+            <button style="flex:0 1 110px" onclick="billete('C',200)">C$ 200</button>
+            <button style="flex:0 1 110px" onclick="billete('C',1000)">C$ 1000</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="abajo">
+        <div class="vueltoBox">
+          <h3>🪙 DEVOLUCIÓN / VUELTO <span class="tag">en córdobas</span></h3>
+          <p>CAMBIO A ENTREGAR EN CÓRDOBAS</p>
+          <div class="monto" id="vuelto">C$ 0</div>
+          <div id="vueltoUsd">≈ US$ 0.00</div>
+          <div class="alerta" id="alerta">⚠ ¡ENTREGAR VUELTO!</div>
+        </div>
+        <div>
+          <div class="metodos">
+            <button data-m="Efectivo" class="activo">💵<br>Efectivo</button>
+            <button data-m="Tarjeta">▭<br>Tarjeta</button>
+            <button data-m="LAFISE">🏛<br>LAFISE</button>
+            <button data-m="Banpro">🏛<br>Banpro</button>
+          </div>
+          <button class="btnOro" id="cobrar">🧾 Cobrar<br>e imprimir recibo</button>
+          <button id="cancelarVenta">✕ Cancelar venta</button>
         </div>
       </div>
       <div id="ticket"></div>
     </section>
 
     <section id="v-inventario" class="vista">
-      <button id="nuevo" style="margin-bottom:14px">+ Nuevo producto</button>
-      <input id="buscar" placeholder="Buscar producto...">
+      <button class="btnOro" id="nuevo" style="width:auto">+ Nuevo producto</button>
+      <input id="buscar" placeholder="Buscar producto..." style="margin-top:14px">
       <form id="formProd">
         <img id="previa"><input type="file" id="foto" accept="image/*">
         <input id="nombre" placeholder="Nombre del producto" required>
@@ -123,16 +223,17 @@ label input{width:auto;margin-right:7px}
           <select id="categoria"><option>Peluches</option><option>Globos</option><option>Arreglos</option><option>Chocolates</option><option>Cumpleaños</option><option>Aniversario</option><option>Otros</option></select>
         </div>
         <input id="codigo" placeholder="Código de barras (opcional)">
-        <label><input type="checkbox" id="visible" checked> Mostrar en el catálogo público</label>
+        <label class="chk"><input type="checkbox" id="visible" checked>Mostrar en el catálogo público</label>
         <div class="acciones"><button>Guardar producto</button>
         <button type="button" id="cancelar" class="borrar">Cancelar</button></div>
       </form>
-      <div class="grid" id="lista"></div>
+      <div class="grid" id="lista" style="margin-top:16px"></div>
       <p class="sub" id="vacio" style="margin-top:16px"></p>
     </section>
 
+    <section id="v-pedidos" class="vista"><p class="sub">Pedidos: próximamente.</p></section>
     <section id="v-clientes" class="vista"><p class="sub">Clientes: próximamente.</p></section>
-    <section id="v-caja" class="vista"><p class="sub">Caja: próximamente.</p></section>
+    <section id="v-pagos" class="vista"><p class="sub">Pagos: próximamente.</p></section>
     <section id="v-reportes" class="vista"><p class="sub">Reportes: próximamente.</p></section>
     <section id="v-config" class="vista"><p class="sub">Configuración: próximamente.</p></section>
   </main>
@@ -144,17 +245,20 @@ label input{width:auto;margin-right:7px}
 <script>
 firebase.initializeApp({apiKey:"AIzaSyD2NhD2bUGlZoTSRhwlFymW8f7WNC-RpPY",authDomain:"oikospos-lis.firebaseapp.com",databaseURL:"https://oikospos-lis-default-rtdb.firebaseio.com",projectId:"oikospos-lis",storageBucket:"oikospos-lis.firebasestorage.app",messagingSenderId:"685704202441",appId:"1:685704202441:web:56041af502b82b560ca518"});
 const auth=firebase.auth(),db=firebase.database(),TASA=36.58;
-let productos={},editando=null,fotoData="",carrito={};
-const C$=n=>'C$'+n.toFixed(2);
+let productos={},editando=null,fotoData="",carrito={},mon='U',metodo='Efectivo';
+const fmt=n=>n.toLocaleString('es-NI',{maximumFractionDigits:2});
+const C$=n=>'C$ '+fmt(n), U$=n=>'US$ '+fmt(n);
 
 formLogin.onsubmit=e=>{e.preventDefault();auth.signInWithEmailAndPassword(correo.value,clave.value).catch(()=>error.textContent='Correo o contraseña incorrectos');};
 auth.onAuthStateChanged(u=>{login.style.display=u?'none':'flex';app.style.display=u?'block':'none';
- if(u)db.ref('productos').on('value',s=>{productos=s.val()||{};pintar();pintarVenta();});});
+ if(u)db.ref('productos').on('value',s=>{productos=s.val()||{};pintar();buscarProductos();pintarCarrito();});});
 salir.onclick=()=>auth.signOut();
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('activo'));b.classList.add('activo');
  document.querySelectorAll('.vista').forEach(x=>x.classList.remove('activa'));
- document.getElementById('v-'+b.dataset.v).classList.add('activa');titulo.textContent=b.textContent;});
+ document.getElementById('v-'+b.dataset.v).classList.add('activa');
+ titulo.textContent=b.dataset.v==='facturacion'?'Facturación en tienda':b.textContent.trim();
+ subtitulo.textContent=b.dataset.v==='facturacion'?'POS · Cobro en caja':'';});
 
 /* INVENTARIO */
 nuevo.onclick=()=>{editando=null;fotoData="";formProd.reset();visible.checked=true;previa.style.display='none';formProd.style.display='block';};
@@ -169,15 +273,14 @@ formProd.onsubmit=e=>{e.preventDefault();
  const d={nombre:nombre.value.trim(),precio:+precio.value,costo:+costo.value||0,stock:+stock.value,
  categoria:categoria.value,codigo:codigo.value.trim(),visible:visible.checked,foto:fotoData};
  (editando?db.ref('productos/'+editando):db.ref('productos').push()).set(d).then(()=>formProd.style.display='none');};
-function tarjeta(id,p,botones){return `<div class="prod">${p.foto?`<img src="${p.foto}">`:'<img alt="">'}
- <div class="info"><h3>${p.nombre}</h3><div class="precio">${C$(p.precio)}</div>
- <div class="meta">${p.categoria} · Stock: ${p.stock}${p.visible?'':' · Oculto'}</div>${botones}</div></div>`;}
 function pintar(){const q=buscar.value.toLowerCase();
  const it=Object.entries(productos).filter(([i,p])=>p.nombre.toLowerCase().includes(q));
  vacio.textContent=it.length?'':'No hay productos todavía.';
- lista.innerHTML=it.map(([id,p])=>tarjeta(id,p,
- `<div class="acciones"><button onclick="editar('${id}')">Editar</button>
- <button class="borrar" onclick="borrar('${id}')">Borrar</button></div>`)).join('');}
+ lista.innerHTML=it.map(([id,p])=>`<div class="prod">${p.foto?`<img src="${p.foto}">`:'<img alt="">'}
+ <div class="info"><h3>${p.nombre}</h3><div class="precio">${C$(p.precio)}</div>
+ <div class="meta">${p.categoria} · Stock: ${p.stock}${p.visible?'':' · Oculto'}</div>
+ <div class="acciones"><button onclick="editar('${id}')">Editar</button>
+ <button class="borrar" onclick="borrar('${id}')">Borrar</button></div></div></div>`).join('');}
 window.editar=id=>{const p=productos[id];editando=id;fotoData=p.foto||"";
  nombre.value=p.nombre;precio.value=p.precio;costo.value=p.costo||"";stock.value=p.stock;
  categoria.value=p.categoria;codigo.value=p.codigo||"";visible.checked=p.visible!==false;
@@ -185,47 +288,59 @@ window.editar=id=>{const p=productos[id];editando=id;fotoData=p.foto||"";
 window.borrar=id=>{if(confirm('¿Borrar '+productos[id].nombre+'?'))db.ref('productos/'+id).remove();};
 
 /* FACTURACIÓN */
-buscarVenta.oninput=pintarVenta;
-function pintarVenta(){const q=buscarVenta.value.toLowerCase();
- listaVenta.innerHTML=Object.entries(productos)
+buscarVenta.oninput=buscarProductos;
+function buscarProductos(){const q=buscarVenta.value.toLowerCase();
+ resultados.innerHTML=Object.entries(productos)
  .filter(([i,p])=>p.nombre.toLowerCase().includes(q))
- .map(([id,p])=>tarjeta(id,p,
- `<button class="w100" ${p.stock<1?'disabled style="opacity:.4"':''} onclick="agregar('${id}')">${p.stock<1?'Sin stock':'Agregar'}</button>`)).join('');}
-window.agregar=id=>{const en=carrito[id]||0;
- if(en>=productos[id].stock)return alert('No hay más existencias de ese producto.');
- carrito[id]=en+1;pintarCarrito();};
+ .map(([id,p])=>`<button ${p.stock<1?'disabled style="opacity:.4"':''} onclick="agregar('${id}')">
+ + ${p.nombre}<br><span class="gold">${C$(p.precio)}</span> · Stock ${p.stock}</button>`).join('');}
+window.agregar=id=>{if((carrito[id]||0)>=productos[id].stock)return alert('No hay más existencias.');
+ carrito[id]=(carrito[id]||0)+1;pintarCarrito();};
 window.cambiar=(id,d)=>{carrito[id]=(carrito[id]||0)+d;
  if(carrito[id]<1)delete carrito[id];
- if(carrito[id]>productos[id].stock)carrito[id]=productos[id].stock;
- pintarCarrito();};
+ if(carrito[id]>productos[id].stock)carrito[id]=productos[id].stock;pintarCarrito();};
+window.quitar=id=>{delete carrito[id];pintarCarrito();};
+window.moneda=m=>{mon=m;monC.classList.toggle('activo',m==='C');monU.classList.toggle('activo',m==='U');
+ monC.textContent='C$ Córdobas'+(m==='C'?' ✓':'');monU.textContent='US$ Dólares'+(m==='U'?' ✓':'');
+ paga.placeholder=(m==='U'?'US$ 0':'C$ 0');pintarCarrito();};
+window.billete=(m,v)=>{moneda(m);paga.value=v;pintarCarrito();};
+document.querySelectorAll('.metodos button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.metodos button').forEach(x=>x.classList.remove('activo'));
+ b.classList.add('activo');metodo=b.dataset.m;});
 function totales(){let sub=0;
  for(const id in carrito)sub+=productos[id].precio*carrito[id];
  const desc=Math.min(+descuento.value||0,sub);
- return{sub,desc,tot:sub-desc};}
+ const pagado=(+paga.value||0)*(mon==='U'?TASA:1);
+ return{sub,desc,tot:sub-desc,pagado,vuelto:Math.max(0,pagado-(sub-desc))};}
 function pintarCarrito(){const ids=Object.keys(carrito);
- lineas.innerHTML=ids.length?ids.map(id=>{const p=productos[id];
-  return `<div class="linea"><span>${p.nombre}<br><span class="meta">${C$(p.precio)} c/u</span></span>
-  <span><button onclick="cambiar('${id}',-1)">−</button> ${carrito[id]}
+ lineas.innerHTML=ids.length?ids.map(id=>{const p=productos[id];return `
+ <div class="item">${p.foto?`<img src="${p.foto}">`:'<img alt="">'}
+  <div><div class="nom">${p.nombre}</div><div class="det">${p.categoria}</div>
+  <span class="qty"><button onclick="cambiar('${id}',-1)">−</button>${carrito[id]}
   <button onclick="cambiar('${id}',1)">+</button></span>
-  <b>${C$(p.precio*carrito[id])}</b></div>`;}).join('')
-  :'<p class="meta">Tocá un producto para agregarlo.</p>';
- const t=totales();subtotal.textContent=C$(t.sub);total.textContent=C$(t.tot);
- totalUsd.textContent='US$'+(t.tot/TASA).toFixed(2);
- vuelto.textContent='Vuelto: '+C$(Math.max(0,(+recibido.value||0)-t.tot));}
-descuento.oninput=recibido.oninput=pintarCarrito;
+  <button class="basura" onclick="quitar('${id}')">🗑</button></div>
+  <div class="pr"><b>${C$(p.precio*carrito[id])}</b><span>≈ ${U$(p.precio*carrito[id]/TASA)}</span></div>
+ </div>`;}).join(''):'<p class="sub">Buscá un producto abajo para agregarlo.</p>';
+ const t=totales();
+ subtotal.textContent=C$(t.sub);total.textContent=C$(t.tot);
+ totalUsd.textContent='≈ '+U$(t.tot/TASA);
+ equivale.textContent='= '+C$(t.pagado);
+ vuelto.textContent=C$(t.vuelto);
+ vueltoUsd.textContent='≈ '+U$(t.vuelto/TASA);
+ alerta.style.display=t.vuelto>0?'block':'none';}
+descuento.oninput=paga.oninput=pintarCarrito;
+cancelarVenta.onclick=()=>{carrito={};paga.value="";descuento.value=0;pintarCarrito();};
 
 cobrar.onclick=async()=>{
  const ids=Object.keys(carrito);
  if(!ids.length)return alert('Agregá al menos un producto.');
  const t=totales();
- if(pago.value==='Efectivo'&&(+recibido.value||0)<t.tot)
-   return alert('El efectivo recibido es menor que el total.');
- const venta={fecha:new Date().toISOString(),pago:pago.value,subtotal:t.sub,
-  descuento:t.desc,total:t.tot,recibido:+recibido.value||0,
+ if(metodo==='Efectivo'&&t.pagado<t.tot)return alert('El pago es menor que el total.');
+ const venta={fecha:new Date().toISOString(),pago:metodo,moneda:mon,tasa:TASA,
+  subtotal:t.sub,descuento:t.desc,total:t.tot,pagado:t.pagado,vuelto:t.vuelto,
   items:ids.map(id=>({id,nombre:productos[id].nombre,precio:productos[id].precio,cantidad:carrito[id]}))};
- const ref=await db.ref('ventas').push(venta);
- for(const id of ids)
-   await db.ref('productos/'+id+'/stock').set(productos[id].stock-carrito[id]);
+ await db.ref('ventas').push(venta);
+ for(const id of ids)await db.ref('productos/'+id+'/stock').set(productos[id].stock-carrito[id]);
  ticket.textContent=
 `        LIS CREATIONS
      Todo en regalos
@@ -236,15 +351,14 @@ ${venta.items.map(i=>`${i.cantidad} x ${i.nombre}\n    ${C$(i.precio*i.cantidad)
 Subtotal:  ${C$(t.sub)}
 Descuento: ${C$(t.desc)}
 TOTAL:     ${C$(t.tot)}
-Pago: ${pago.value}
-Recibido:  ${C$(venta.recibido)}
-Vuelto:    ${C$(Math.max(0,venta.recibido-t.tot))}
+Pago: ${metodo} (${mon==='U'?'US$':'C$'})
+Recibido:  ${C$(t.pagado)}
+Vuelto:    ${C$(t.vuelto)}
 
   ¡Gracias por su compra!
   OikosPOS by KoinéOS`;
- ticket.style.display='block';
- carrito={};descuento.value=0;recibido.value="";pintarCarrito();
- alert('Venta guardada. El ticket quedó abajo, listo para imprimir.');
+ ticket.style.display='block';cancelarVenta.onclick();
+ alert('Venta guardada. El recibo quedó abajo, listo para imprimir.');
 };
 </script>
 </body>
