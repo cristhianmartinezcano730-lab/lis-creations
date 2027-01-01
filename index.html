@@ -277,7 +277,7 @@ const fmt=n=>n.toLocaleString('es-NI',{maximumFractionDigits:2});
 const C$=n=>'C$ '+fmt(n), U$=n=>'US$ '+fmt(n);
 db.ref('config/tasa').on('value',s=>{if(s.val()){TASA=+s.val();tasaInput.value=TASA;pintarCarrito();}});
 tasaInput.onchange=()=>{const v=+tasaInput.value;if(v>0)db.ref('config/tasa').set(v);};
-formLogin.onsubmit=e=>{e.preventDefault();auth.signInWithEmailAndPassword(correo.value,clave.value).catch(()=>error.textContent='Correo o contraseña incorrectos');};
+formLogin.onsubmit=e=>{e.preventDefault();auth.signInWithEmailAndPassword(email.value,pass.value).catch(()=>error.textContent='Correo o contraseña incorrectos');};
 auth.onAuthStateChanged(u=>{login.style.display=u?'none':'flex';app.style.display=u?'block':'none';
  if(u)db.ref('productos').on('value',s=>{productos=s.val()||{};pintar();buscarProductos();pintarCarrito();});});
 salir.onclick=()=>auth.signOut();
