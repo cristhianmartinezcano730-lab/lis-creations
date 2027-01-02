@@ -100,7 +100,7 @@ label.chk input{width:auto;margin-right:7px}
 @media(max-width:1050px){.pos,.abajo{grid-template-columns:1fr}}
 @media(max-width:800px){aside{display:none}main{margin:0;padding:14px}header input{display:none}.totalBox .monto{font-size:40px}.vueltoBox .monto{font-size:46px}}
 @media print{body *{display:none}#ticket{display:block}}
-.logoLogin{width:130px;height:130px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 0 45px rgba(212,175,55,.35)}
+.logoLogin{width:80px;height:80px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 0 45px rgba(212,175,55,.35)}
 .tienda{text-align:center;color:#d4af37;letter-spacing:5px;font-size:15px;font-weight:700;margin:0}
 .ubicacion{text-align:center;color:#bbb;font-size:14px;margin:8px 0 10px}
 #login h1{text-align:center;font-size:28px;margin:0 0 8px}
@@ -120,13 +120,13 @@ label.chk input{width:auto;margin-right:7px}
 <p style="text-align:center;color:#cfcfcf;margin:6px 0 18px">Ingrese con su correo electrónico y contraseña</p>    
 <div style="position:relative;margin-bottom:12px"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%)">✉️</span><input id="email" type="email" placeholder="Correo electrónico" required style="padding-left:42px;width:100%;box-sizing:border-box;margin:0"></div>    <div style="position:relative;margin-bottom:12px"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%)">🔒</span><input id="pass" type="password" placeholder="Contraseña" required style="padding-left:42px;padding-right:42px;width:100%;box-sizing:border-box;margin:0"><span onclick="pass.type=pass.type=='password'?'text':'password'" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer">👁️</span></div>
     <p style="text-align:right;margin:2px 0 12px"><a href="#" id="forgot" style="color:#d4af37;text-decoration:none">¿Olvidó su contraseña?</a></p>
-    <button type="submit" style="width:100%;padding:16px;border:none;border-radius:12px;background:linear-gradient(180deg,#f0d27a,#c9a227);color:#111;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 0 18px rgba(212,175,55,.45)">Ingresar <span style="float:right;background:#111;color:#f0d27a;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center">→</span></button>
+    <button type="submit" style="width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(180deg,#f0d27a,#c9a227);color:#111;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 0 18px rgba(212,175,55,.45)">Ingresar <span style="float:right;background:#111;color:#f0d27a;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center">→</span></button>
 </div>
-    <div style="text-align:center;margin-top:30px;color:#d8b36a;font-size:17px">— Powered by —</div>
+    <div style="text-align:center;margin-top:12px;color:#d8b36a;font-size:17px">— Powered by —</div>
 <div style="display:flex;justify-content:center;align-items:center;gap:22px;margin-top:8px">
-<img src="oikospos.jpg" alt="OikosPOS" style="width:200px;mix-blend-mode:screen">
-<div style="width:1px;height:90px;background:#8a6d2f"></div>
-<img src="koineos.jpg" alt="KoinéOS" style="width:125px;mix-blend-mode:screen">
+<img src="oikospos.jpg" alt="OikosPOS" style=" width:130px;mix-blend-mode:screen">
+<div style="width:1px;height:56px;background:#8a6d2f"></div>
+<img src="koineos.jpg" alt="KoinéOS" style="width:82px;mix-blend-mode:screen">
 </div>
 <div style="position:fixed;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:12px;color:#d4af37;font-size:14px;white-space:nowrap;z-index:5"><span>🛡️ Soporte: OikosPOS</span><span id="fechaLogin">León, Nicaragua</span></div><script>fechaLogin.textContent='León, Nicaragua · '+new Date().toLocaleString('es-NI',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})</script></form>
 <div style="position:fixed;inset:10px;border:1px solid rgba(212,175,55,.55);border-radius:14px;pointer-events:none;z-index:4"></div>
