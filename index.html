@@ -100,13 +100,13 @@ label.chk input{width:auto;margin-right:7px}
 @media(max-width:1050px){.pos,.abajo{grid-template-columns:1fr}}
 @media(max-width:800px){aside{display:none}main{margin:0;padding:14px}header input{display:none}.totalBox .monto{font-size:40px}.vueltoBox .monto{font-size:46px}}
 @media print{body *{display:none}#ticket{display:block}}
-.logoLogin{width:80px;height:80px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 0 45px rgba(212,175,55,.35)}
+.logoLogin{width:80px;height:80px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 6px;box-shadow:0 0 45px rgba(212,175,55,.35)}
 .tienda{text-align:center;color:#d4af37;letter-spacing:5px;font-size:15px;font-weight:700;margin:0}
-.ubicacion{text-align:center;color:#bbb;font-size:14px;margin:8px 0 10px}
-#login h1{text-align:center;font-size:28px;margin:0 0 8px}
+.ubicacion{text-align:center;color:#bbb;font-size:14px;margin:4px 0 6px}
+#login h1{text-align:center;font-size:24px;margin:0 0 4px}
 #login .foot{text-align:center;color:#999;margin-top:12px}
 #login .card{background:transparent;border:0;box-shadow:none;max-width:430px;margin:0 auto;padding:14px 18px}
-#login input{width:100%;box-sizing:border-box;background:#171717;border:1px solid #444;border-radius:12px;color:#fff;padding:12px 16px;margin:0 0 14px;font-size:16px}
+#login input{width:100%;box-sizing:border-box;background:#171717;border:1px solid #444;border-radius:12px;color:#fff;padding:10px 16px;margin:0;font-size:16px}
 #login .btnOro{width:100%;padding:12px;border:0;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -115,9 +115,9 @@ label.chk input{width:auto;margin-right:7px}
   <form class="card" id="formLogin">
     <img class="logoLogin" src="logo.jpeg" alt="LIS Creations">
 <p class="tienda">— ✦ TODO EN REGALOS ✦ —</p><p class="ubicacion">📍 Malpaisillo, León Nicaragua</p>
-<div style="border:1px solid #8a6d2f;border-radius:18px;padding:18px 26px;margin-top:14px;background:rgba(0,0,0,.35);height:auto;max-height:none">  
-<div style="text-align:center;color:#d4af37;font-size:18px">— ✦ <span style="display:inline-block;border:1px solid #d4af37;border-radius:50%;width:44px;height:44px;line-height:44px;font-size:20px">👤</span> ✦ —</div><h1>Bienvenido(a)</h1>
-<p style="text-align:center;color:#cfcfcf;margin:6px 0 18px">Ingrese con su correo electrónico y contraseña</p>    
+<div style="border:1px solid #8a6d2f;border-radius:18px;padding:12px 26px;margin-top:8px;background:rgba(0,0,0,.35);height:auto;max-height:none">  
+<div style="text-align:center;color:#d4af37;font-size:18px">— ✦ <span style="display:inline-block;border:1px solid #d4af37;border-radius:50%;width:36px;height:36px;line-height:36px;font-size:20px">👤</span> ✦ —</div><h1>Bienvenido(a)</h1>
+<p style="text-align:center;color:#cfcfcf; margin:2px 0 10px">Ingrese con su correo electrónico y contraseña</p>    
 <div style="position:relative;margin-bottom:12px"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%)">✉️</span><input id="email" type="email" placeholder="Correo electrónico" required style="padding-left:42px;width:100%;box-sizing:border-box;margin:0"></div>    <div style="position:relative;margin-bottom:12px"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%)">🔒</span><input id="pass" type="password" placeholder="Contraseña" required style="padding-left:42px;padding-right:42px;width:100%;box-sizing:border-box;margin:0"><span onclick="pass.type=pass.type=='password'?'text':'password'" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer">👁️</span></div>
     <p style="text-align:right;margin:2px 0 12px"><a href="#" id="forgot" style="color:#d4af37;text-decoration:none">¿Olvidó su contraseña?</a></p>
     <button type="submit" style="width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(180deg,#f0d27a,#c9a227);color:#111;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 0 18px rgba(212,175,55,.45)">Ingresar <span style="float:right;background:#111;color:#f0d27a;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center">→</span></button>
